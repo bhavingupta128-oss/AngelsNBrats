@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angels n Brats - Family Cafe with Play Area</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2D5A7B;
+            --accent: #FF6B6B;
+            --warm: #FFB984;
+            --soft-bg: #F8F5F1;
+            --white: #FFFFFF;
+            --text: #2C3E50;
+            --light-gray: #E8E4E0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            margin: 0 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #1E3A52 100%);
+            color: var(--white);
+            padding: 6rem 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 107, 107, 0.1);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #FF5252;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--warm);
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: #FFA86B;
+            transform: translateY(-2px);
+        }
+
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 4rem 5%;
+            background: var(--soft-bg);
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Play Area Section */
+        .play-area {
+            padding: 4rem 5%;
+            background: var(--white);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .play-area-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .play-area-content h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .play-area-content ul {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .play-area-content li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1.05rem;
+            color: #555;
+        }
+
+        .play-area-content li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .pricing-box {
+            background: linear-gradient(135deg, var(--warm), var(--accent));
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .pricing-box p {
+            font-size: 0.95rem;
+            opacity: 0.95;
+            margin: 0.5rem 0;
+        }
+
+        .pricing-highlight {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        /* Menu Section */
+        .menu {
+            padding: 4rem 5%;
+            background: var(--soft-bg);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .menu-item {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--accent);
+            transition: all 0.3s;
+        }
+
+        .menu-item:hover {
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .menu-item h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .menu-item p {
+            color: #777;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Info Section */
+        .info-section {
+            padding: 4rem 5%;
+            background: var(--white);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .info-card {
+            padding: 2rem;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #F0F4F8 0%, #E8ECEF 100%);
+        }
+
+        .info-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .info-card p {
+            color: #555;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .info-card a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .info-card a:hover {
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 5%;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav a {
+                margin: 0 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.05rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .play-area-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Angels n Brats</div>
+        <div>
+            <a href="#features">Features</a>
+            <a href="#play-area">Play Area</a>
+            <a href="#menu">Menu</a>
+            <a href="#info">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Angels n Brats</h1>
+            <p>A playful cafe where kids play, families dine, and memories are made</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary">Reserve a Table</button>
+                <button class="btn btn-secondary">Order Online</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="feature-card">
+            <div class="feature-icon">🎮</div>
+            <h3>Dedicated Play Area</h3>
+            <p>Safe, supervised play space for kids while you enjoy quality meals</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🌆</div>
+            <h3>Rooftop Terrace</h3>
+            <p>Dine with a view at our beautiful rooftop setting</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">👨‍🍳</div>
+            <h3>Quality Cuisine</h3>
+            <p>From pizzas to burgers - food that delights kids and adults alike</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🏪</div>
+            <h3>Premium Location</h3>
+            <p>Located at Good Earth City Center Mall with ample parking</p>
+        </div>
+    </section>
+
+    <!-- Play Area Section -->
+    <section class="play-area" id="play-area">
+        <h2 class="section-title">Kids Play Area</h2>
+        <div class="play-area-grid">
+            <div class="play-area-content">
+                <h2>Safety & Fun Combined</h2>
+                <ul>
+                    <li>Dedicated supervised play space</li>
+                    <li>Clean and hygienic environment</li>
+                    <li>Suitable for all ages</li>
+                    <li>Socks required for entry</li>
+                    <li>Operating until 9:00 PM</li>
+                </ul>
+                <div class="pricing-box">
+                    <p style="font-size: 0.9rem; opacity: 0.9;">Play Area Charges</p>
+                    <div class="pricing-highlight">₹399 + Tax per hour</div>
+                    <p style="font-size: 0.85rem; margin-top: 1rem;">Let your kids play freely while you relax with family</p>
+                </div>
+            </div>
+            <div class="play-area-content">
+                <h2>Perfect for Parents</h2>
+                <p style="margin-bottom: 1.5rem; color: #666; font-size: 1.05rem;">
+                    Angels n Brats is designed with families in mind. While kids enjoy our supervised play area, parents can relax, catch up, or simply enjoy quality time together.
+                </p>
+                <ul>
+                    <li>Free WiFi for parents</li>
+                    <li>Comfortable seating areas</li>
+                    <li>Quality food service</li>
+                    <li>Convenient location</li>
+                    <li>Open till 10:00 PM</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <h2 class="section-title">Popular Dishes</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <h4>🍔 Lamb Burger</h4>
+                <p>Tender, flavorful lamb with fresh toppings. A customer favorite!</p>
+            </div>
+            <div class="menu-item">
+                <h4>🍕 Wood-fired Pizza</h4>
+                <p>Authentic pizzas with premium ingredients and creative toppings</p>
+            </div>
+            <div class="menu-item">
+                <h4>🥗 Fresh Salads</h4>
+                <p>Healthy and vibrant salads perfect for all dietary preferences</p>
+            </div>
+            <div class="menu-item">
+                <h4>☕ Premium Beverages</h4>
+                <p>Artisan coffees, smoothies, and refreshing drinks for everyone</p>
+            </div>
+            <div class="menu-item">
+                <h4>🍝 Pasta Dishes</h4>
+                <p>Creamy and delicious pasta preparations with North Indian flavors</p>
+            </div>
+            <div class="menu-item">
+                <h4>🍰 Desserts</h4>
+                <p>Sweet treats and delightful desserts to end your meal perfectly</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="info-section" id="info">
+        <h2 class="section-title">Visit Us</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>📍 Location</h3>
+                <p>Shop No. 227, 2nd Floor</p>
+                <p>Good Earth City Centre</p>
+                <p>Nirvana Country, Sector 50</p>
+                <p>Gurugram, Haryana 122018</p>
+            </div>
+            <div class="info-card">
+                <h3>🕐 Hours</h3>
+                <p><strong>Cafe:</strong> 12:00 PM - 10:00 PM</p>
+                <p><strong>Play Area:</strong> 12:00 PM - 9:00 PM</p>
+                <p style="color: #999; font-size: 0.85rem; margin-top: 1rem;">Open all days of the week</p>
+            </div>
+            <div class="info-card">
+                <h3>📞 Contact</h3>
+                <p><a href="tel:+919321085516">+91 9321 085516</a></p>
+                <p><a href="https://www.instagram.com" target="_blank">Follow us on Instagram</a></p>
+                <p style="color: #999; font-size: 0.85rem; margin-top: 1rem;">Available for reservations and online orders</p>
+            </div>
+            <div class="info-card">
+                <h3>💰 Price Range</h3>
+                <p><strong>Per Person:</strong> ₹400 - ₹1,200</p>
+                <p style="color: #999; font-size: 0.85rem; margin-top: 1rem;">Affordable family dining with quality food and services</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Angels n Brats. All rights reserved.</p>
+        <p>Good Earth City Centre, Sector 50, Gurugram | ★★★★☆ (4.0 on Google)</p>
+    </footer>
+</body>
+</html>
